@@ -114,16 +114,22 @@ def check_facility_ids(facilities: pd.DataFrame, clinical: pd.DataFrame) -> Find
 
 
 def check_tier_vs_name(facilities: pd.DataFrame) -> Finding:
-    bad = facilities[facilities["facility_name"].str.contains("Hospital") & (facilities["tier_level"] == "Health Center")]
+    """The facility type in the name should agree with the recorded tier, in both directions."""
+    name = facilities["facility_name"]
+    tier = facilities["tier_level"]
+    hospital_as_hc = name.str.contains("Hospital") & (tier == "Health Center")
+    hc_as_high_tier = name.str.contains("Health Center") & tier.isin(["Referral", "Provincial"])
+    bad = facilities[hospital_as_hc | hc_as_high_tier]
     if bad.empty:
         return Finding("Facility name matches tier", PASS, 0, "No conflicts.", "")
     return Finding(
         "Facility name matches tier",
         WARNING,
         len(bad),
-        f"{len(bad)} facilities are named 'Hospital' but have tier 'Health Center'.",
+        f"{int(hospital_as_hc.sum())} facilities are named 'Hospital' but have tier 'Health Center'; "
+        f"{int(hc_as_high_tier.sum())} are named 'Health Center' but have tier 'Provincial' or 'Referral'.",
         "Tier is used as recorded (D-06). Confirm the correct tier with the master facility list owner.",
-        bad["facility_name"].head(5).tolist(),
+        (bad["facility_name"] + " (" + bad["tier_level"] + ")").head(5).tolist(),
     )
 
 

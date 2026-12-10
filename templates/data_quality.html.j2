@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality report</title>
+{% include "_style.html.j2" %}
+</head>
+<body><main>
+<header>
+  <h1>Data quality report</h1>
+  <p class="sub">Run before every bulletin · {{ findings|length }} checks · {{ issue_count }} issues · generated {{ generated }}</p>
+</header>
+<p>These checks run automatically before any number is published. Problems are <strong>flagged, not silently fixed</strong>, so each one can be resolved with the data owner.</p>
+<table>
+  <tr><th>Check</th><th>Result</th><th class="num">Count</th><th>Detail</th><th>Action</th><th>Examples</th></tr>
+  {% for f in findings %}
+  <tr><td>{{ f.check }}</td><td><span class="pill {{ f.severity }}">{{ f.severity }}</span></td><td class="num">{{ f.count }}</td>
+      <td>{{ f.detail }}</td><td>{{ f.action }}</td><td>{{ f.examples|join(", ") }}</td></tr>
+  {% endfor %}
+</table>
+<p class="note"><a href="bulletin.html">Back to the bulletin</a></p>
+</main></body>
+</html>

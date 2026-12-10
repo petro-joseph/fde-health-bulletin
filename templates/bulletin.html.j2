@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly Health Bulletin: Maternal and Newborn Health, {{ quarter }}</title>
+{% include "_style.html.j2" %}
+</head>
+<body><main>
+<header>
+  <h1>Quarterly Health Bulletin</h1>
+  <p class="sub">Maternal and newborn health · {{ quarter }} · {{ facility_count }} facilities · generated {{ generated }}</p>
+  <div class="banner">Prototype built on sample data. Numbers illustrate the method and are not official statistics.
+    {{ issue_count }} data-quality issues were found; see <a href="#quality">section 7</a>.</div>
+</header>
+
+<h2>1. Key figures, {{ quarter }}</h2>
+<div class="cards">
+  <div class="card"><div class="k">Deliveries</div><div class="v">{{ headline.total_deliveries|n0 }}</div>
+    <div class="d">{{ headline.deliveries_per_month|n0 }} per month ({{ headline.deliveries_per_month_change_pct|signed }} vs {{ previous.quarter }})</div></div>
+  <div class="card"><div class="k">Neonatal deaths / 1,000 live births</div><div class="v bad">{{ headline.nmr|n1 }}</div>
+    <div class="d">Target ≤{{ targets.nmr }} · {{ headline.nmr_change_pct|signed }} vs {{ previous.quarter }}</div></div>
+  <div class="card"><div class="k">Stillbirths / 1,000 births</div><div class="v bad">{{ headline.sbr|n1 }}</div>
+    <div class="d">Target ≤{{ targets.sbr }} · {{ headline.sbr_change_pct|signed }} vs {{ previous.quarter }}</div></div>
+  <div class="card"><div class="k">Facilities with ≥80% reporting</div><div class="v warn">{{ facility_count - perf_counts.get("Needs attention", 0) }} / {{ facility_count }}</div>
+    <div class="d">HMIS reporting completeness</div></div>
+</div>
+<p class="note">Neonatal mortality is about {{ (headline.nmr / targets.nmr)|round(0)|int }}× the SDG 3.2 target, and has not improved across 2024.</p>
+
+<h2>2. Trend by quarter</h2>
+{{ trend_svg|safe }}
+<p class="note">Hollow points = partial quarter (missing a month).</p>
+<table>
+  <tr><th>Quarter</th><th class="num">Months reported</th><th class="num">Deliveries</th><th class="num">Deliveries / month</th>
+      <th class="num">Neonatal deaths / 1,000</th><th class="num">Stillbirths / 1,000</th><th class="num">Preterm %</th><th class="num">Low birth weight %</th></tr>
+  {% for r in national.itertuples() %}
+  <tr><td>{{ r.quarter }}{% if r.partial %} <span class="pill warning">partial</span>{% endif %}</td>
+      <td class="num">{{ r.months_reported }}</td><td class="num">{{ r.total_deliveries|n0 }}</td><td class="num">{{ r.deliveries_per_month|n0 }}</td>
+      <td class="num">{{ r.nmr|n1 }}</td><td class="num">{{ r.sbr|n1 }}</td><td class="num">{{ r.preterm_pct|n1 }}</td><td class="num">{{ r.low_birth_weight_pct|n1 }}</td></tr>
+  {% endfor %}
+</table>
+<p class="note">Q1 is missing February and Q4 is missing December, so their totals are lower. Compare rates and deliveries per month, not totals.</p>
+
+<h2>3. Top 10 facilities by deliveries, {{ quarter }}</h2>
+<table>
+  <tr><th>#</th><th>Facility</th><th>District</th><th>Tier</th><th class="num">Deliveries</th><th class="num">Neonatal deaths / 1,000</th><th class="num">Stillbirths / 1,000</th></tr>
+  {% for r in top.itertuples() %}
+  <tr><td>{{ loop.index }}</td><td>{{ r.facility_name }}</td><td>{{ r.district }}</td><td>{{ r.tier_level }}</td>
+      <td class="num">{{ r.total_deliveries|n0 }}</td><td class="num">{{ r.nmr|n1 }}</td><td class="num">{{ r.sbr|n1 }}</td></tr>
+  {% endfor %}
+</table>
+<p class="note">"Patient volume" is measured by deliveries, the only volume measure in this data.</p>
+
+<div class="two">
+<div>
+<h2>4. Causes of neonatal death</h2>
+<table>
+  <tr><th>Cause</th><th class="num">Deaths</th><th style="width:45%">Share</th></tr>
+  {% for r in causes.itertuples() %}
+  <tr><td>{{ r.cause }}</td><td class="num">{{ r.deaths|n0 }}</td>
+      <td><div class="barcell"><div class="bar" style="width: {{ (r.share_pct * 1.5)|round(1) }}px"></div>{{ r.share_pct|n1 }}%</div></td></tr>
+  {% endfor %}
+</table>
+<p class="note">"Other" is the largest group. Many deaths are not classified, which limits what action can be targeted.</p>
+</div>
+<div>
+<h2>5. Facility reporting performance</h2>
+<table>
+  <tr><th>Band (HMIS completeness)</th><th class="num">Facilities</th></tr>
+  <tr><td><span class="pill pass">Good</span> ≥90%</td><td class="num">{{ perf_counts.get("Good", 0) }}</td></tr>
+  <tr><td><span class="pill warning">Fair</span> 80–89%</td><td class="num">{{ perf_counts.get("Fair", 0) }}</td></tr>
+  <tr><td><span class="pill error">Needs attention</span> &lt;80%</td><td class="num">{{ perf_counts.get("Needs attention", 0) }}</td></tr>
+</table>
+<p class="note">Lowest completeness:
+  {% for r in perf.head(5).itertuples() %}{{ r.facility_name }} ({{ r.hmis_reporting_completeness|n0 }}%){% if not loop.last %}, {% endif %}{% endfor %}.
+  Timeliness is not available in this export (no submission dates).</p>
+</div>
+</div>
+
+<h2>6. District overview, {{ quarter }} (highest neonatal mortality first)</h2>
+<table>
+  <tr><th>Province</th><th>District</th><th class="num">Deliveries</th><th class="num">Neonatal deaths / 1,000</th><th class="num">Stillbirths / 1,000</th><th class="num">Avg. reporting completeness</th></tr>
+  {% for r in districts.itertuples() %}
+  <tr><td>{{ r.province }}</td><td>{{ r.district }}</td><td class="num">{{ r.total_deliveries|n0 }}</td>
+      <td class="num">{{ r.nmr|n1 }}</td><td class="num">{{ r.sbr|n1 }}</td><td class="num">{{ r.avg_completeness|n0 }}%</td></tr>
+  {% endfor %}
+</table>
+
+<h2 id="quality">7. Data quality</h2>
+<table>
+  <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+  {% for f in findings %}
+  <tr><td>{{ f.check }}</td><td><span class="pill {{ f.severity }}">{{ f.severity }}</span></td><td>{{ f.detail }}</td></tr>
+  {% endfor %}
+</table>
+<p class="note">Full list with actions: <a href="data_quality_report.html">data quality report</a>.
+  <strong>Not in this data, but requested for the bulletin:</strong> antenatal care (ANC) visits, maternal complications, reporting timeliness, and previous years for comparison.</p>
+
+<footer>Definitions: neonatal deaths = deaths at 0–28 days per 1,000 live births (SDG 3.2 target ≤12). Stillbirths per 1,000 total births (ENAP target ≤12).
+Rankings use the latest complete quarter. Duplicate facility-months: first record kept and flagged. All method decisions are listed in docs/decisions.md.</footer>
+</main></body>
+</html>

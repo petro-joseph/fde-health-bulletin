@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality report</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --bg:#f7f8fa; --accent:#1f5fa8; --bad:#b4332e; --warn:#b07400; --good:#2f7d4f; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); margin: 0; line-height: 1.45; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; background: #fff; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .banner { background: #fff7e6; border: 1px solid #f0d9a8; padding: 8px 12px; font-size: 13px; border-radius: 4px; margin-top: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .card .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .card .v { font-size: 28px; font-weight: 650; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .card .d { font-size: 12px; color: var(--muted); }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 6px 8px; }
+  td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+  td.num, th.num { text-align: right; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+  .bar { background: var(--accent); height: 10px; border-radius: 2px; }
+  .chart { width: 100%; height: auto; color: var(--ink); }
+  .chart .grid { stroke: var(--line); } .chart .tick { font-size: 11px; fill: var(--muted); }
+  .chart .target { stroke: var(--good); stroke-dasharray: 5 4; stroke-width: 1.5; }
+  .chart .label { font-size: 12px; } .chart .target-label { fill: var(--good); }
+  .chart .line { fill: none; stroke: currentColor; stroke-width: 2.5; }
+  .chart .s1 { color: var(--bad); fill: var(--bad); } .chart .s2 { color: var(--accent); fill: var(--accent); }
+  .chart polyline.s1, .chart polyline.s2 { fill: none; }
+  .chart circle.hollow { fill: #fff; }
+  .barcell { display: flex; align-items: center; gap: 8px; } .barcell .bar { flex: none; }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 10px; }
+  .pill.error { background: #fbe9e8; color: var(--bad); } .pill.warning { background: #fff3dc; color: var(--warn); } .pill.pass { background: #e6f3ec; color: var(--good); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  footer { margin-top: 40px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  @media print { body { background: #fff; } main { padding: 0; } h2 { break-after: avoid; } table, .card { break-inside: avoid; } }
+  @media (max-width: 720px) { .cards, .two { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body><main>
+<header>
+  <h1>Data quality report</h1>
+  <p class="sub">Run before every bulletin · 10 checks · 4 issues · generated 2026-12-10</p>
+</header>
+<p>These checks run automatically before any number is published. Problems are <strong>flagged, not silently fixed</strong>, so each one can be resolved with the data owner.</p>
+<table>
+  <tr><th>Check</th><th>Result</th><th class="num">Count</th><th>Detail</th><th>Action</th><th>Examples</th></tr>
+  
+  <tr><td>Duplicate facility-months</td><td><span class="pill error">error</span></td><td class="num">234</td>
+      <td>234 facility-months appear twice (months: 2024-01, 2024-03); 234 of them have different values in each copy.</td><td>Kept the first row for each facility-month (D-01). Confirm with the DHIS2 administrator whether the second copy is a mislabelled month.</td><td>BUG066 2024-01, BUG066 2024-03, BUG067 2024-01, BUG067 2024-03, BUG068 2024-01</td></tr>
+  
+  <tr><td>Missing months</td><td><span class="pill error">error</span></td><td class="num">2</td>
+      <td>No facility has data for: 2024-02, 2024-12.</td><td>Quarters with missing months are marked &#39;partial&#39; in the bulletin (D-05).</td><td>2024-02, 2024-12</td></tr>
+  
+  <tr><td>Deliveries = live births + stillbirths</td><td><span class="pill pass">pass</span></td><td class="num">0</td>
+      <td>All rows pass.</td><td></td><td></td></tr>
+  
+  <tr><td>Deaths by cause add up to total neonatal deaths</td><td><span class="pill pass">pass</span></td><td class="num">0</td>
+      <td>All rows pass.</td><td></td><td></td></tr>
+  
+  <tr><td>No negative counts</td><td><span class="pill pass">pass</span></td><td class="num">0</td>
+      <td>All rows pass.</td><td></td><td></td></tr>
+  
+  <tr><td>Neonatal deaths not greater than live births</td><td><span class="pill pass">pass</span></td><td class="num">0</td>
+      <td>All rows pass.</td><td></td><td></td></tr>
+  
+  <tr><td>Facility IDs match the master list</td><td><span class="pill pass">pass</span></td><td class="num">0</td>
+      <td>Every reporting facility is in the master list, and every listed facility reports.</td><td></td><td></td></tr>
+  
+  <tr><td>Facility name matches tier</td><td><span class="pill warning">warning</span></td><td class="num">28</td>
+      <td>10 facilities are named &#39;Hospital&#39; but have tier &#39;Health Center&#39;; 18 are named &#39;Health Center&#39; but have tier &#39;Provincial&#39; or &#39;Referral&#39;.</td><td>Tier is used as recorded (D-06). Confirm the correct tier with the master facility list owner.</td><td>Nyarugenge Health Center 2 (Provincial), Nyarugenge Health Center 3 (Referral), Gasabo Health Center 1 (Provincial), Kicukiro Health Center 2 (Referral), Huye Health Center 1 (Provincial)</td></tr>
+  
+  <tr><td>GPS location inside its province</td><td><span class="pill warning">warning</span></td><td class="num">70</td>
+      <td>70 of 117 facilities are more than 80 km from the centre of their recorded province.</td><td>Not used for maps until verified (D-07). Re-collect coordinates during supervision visits.</td><td>NYA004, GAS006, GAS009, KIC010, KIC012</td></tr>
+  
+  <tr><td>Percentages between 0 and 100</td><td><span class="pill pass">pass</span></td><td class="num">0</td>
+      <td>All percentage fields valid.</td><td></td><td></td></tr>
+  
+</table>
+<p class="note"><a href="bulletin.html">Back to the bulletin</a></p>
+</main></body>
+</html>
