@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Sand-provided data stays local (confidential); see data/README.md
+data/*.csv
+
+# Local tooling
+.claude/
+CLAUDE.md
+.DS_Store
