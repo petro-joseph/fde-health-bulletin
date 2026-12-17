@@ -30,10 +30,10 @@ SECTIONS = [
 DIAGRAMS = ["diagrams/architecture-prototype.png", "diagrams/architecture-production.png"]  # order of appearance in 2-design.md
 
 CSS = """
-@page { size: A4; margin: 18mm 16mm; }
-body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1d2433; font-size: 10pt; line-height: 1.4; }
+@page { size: A4; margin: 12mm 16mm; }
+body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1d2433; font-size: 10pt; line-height: 1.35; }
 h1 { font-size: 18pt; border-bottom: 3px solid #1f5fa8; padding-bottom: 6px; margin-top: 0; }
-h2 { font-size: 13.5pt; margin-top: 22px; border-bottom: 1px solid #e3e6ec; padding-bottom: 4px; }
+h2 { font-size: 13.5pt; margin-top: 18px; border-bottom: 1px solid #e3e6ec; padding-bottom: 4px; }
 h3 { font-size: 11.5pt; margin-top: 16px; }
 table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 8px 0; }
 th { background: #f1f4f8; text-align: left; }
@@ -43,7 +43,7 @@ code { background: #f1f4f8; padding: 1px 4px; border-radius: 3px; font-size: 9pt
 pre { background: #f1f4f8; padding: 8px; font-size: 8.5pt; white-space: pre-wrap; }
 img.diagram { width: 100%; margin: 8px 0; }
 .part { page-break-before: always; }
-.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
 .cover h1 { font-size: 26pt; border: 0; }
 .cover .meta { color: #5b6475; font-size: 11pt; }
 .cover ul { font-size: 11pt; }
@@ -57,12 +57,23 @@ def find_chrome() -> str:
     sys.exit("Chromium or Chrome is required to print the PDF.")
 
 
+def space_lists(text: str) -> str:
+    """python-markdown needs a blank line between a paragraph and a list; GitHub does not."""
+    item, out, prev = re.compile(r"(- |\d+\. )"), [], ""
+    for line in text.split("\n"):
+        if item.match(line) and prev.strip() and not item.match(prev.lstrip()):
+            out.append("")
+        out.append(line)
+        prev = line
+    return "\n".join(out)
+
+
 def md_to_html(text: str, diagram_iter) -> str:
     text = re.sub(r"^> DRAFT.*\n\n?", "", text, flags=re.M)  # review notes are not part of the submission
     text = text.replace("- [ ] ", "- ☐ ")  # checklist boxes
     # Mermaid blocks become the exported PNG images.
     text = re.sub(r"```mermaid\n.*?```", lambda _: f'<img class="diagram" src="{next(diagram_iter)}">', text, flags=re.S)
-    return markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
+    return markdown.markdown(space_lists(text), extensions=["tables", "fenced_code", "sane_lists"], tab_length=2)
 
 
 def cover() -> str:
@@ -72,7 +83,7 @@ def cover() -> str:
 <p><strong>Scenario:</strong> a Ministry of Health says "our data is a mess". I chose to automate the
 Quarterly Health Bulletin (Problem A) and built a working prototype on the sample data.</p>
 <ul>
-<li>Code, README and outputs: <a href="{REPO_URL}">{REPO_URL}</a></li>
+<li>Code, README and outputs: <a href="{REPO_URL}">{REPO_URL}</a> (the sample data is left out because it is marked confidential; the README says where to put the five CSVs)</li>
 <li>One command validates the data (10 checks), calculates the bulletin metrics, and produces an HTML bulletin and a data-quality report.</li>
 <li>The sample data has real problems the prototype catches: month labels that look wrong (January and March twice, February and December never), tier and GPS conflicts, and "None" values that tools read as missing.</li>
 </ul>

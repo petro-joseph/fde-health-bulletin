@@ -12,7 +12,7 @@
   <p class="sub">Run before every bulletin · {{ findings|length }} checks · {{ issue_count }} issues · generated {{ generated }}</p>
 </header>
 <p>These checks run automatically before any number is published. Problems are <strong>flagged, not silently fixed</strong>, so each one can be resolved with the data owner.</p>
-<table>
+<table class="dq">
   <tr><th>Check</th><th>Result</th><th class="num">Count</th><th>Detail</th><th>Action</th><th>Examples</th></tr>
   {% for f in findings %}
   <tr><td>{{ f.check }}</td><td><span class="pill {{ f.severity }}">{{ f.severity }}</span></td><td class="num">{{ f.count }}</td>
