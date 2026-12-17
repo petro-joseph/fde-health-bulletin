@@ -12,3 +12,4 @@ data/*.csv
 .claude/
 CLAUDE.md
 .DS_Store
+.pytest_cache/

@@ -3,7 +3,7 @@
 Metrics:
   1. National summary per quarter: deliveries, neonatal mortality rate, stillbirth rate
   2. Top 10 facilities by patient volume (deliveries)
-  3. Facility performance: HMIS reporting completeness
+  3. Facility performance: reporting completeness
   4. Quarter-on-quarter trends
   5. District rollup
 """
@@ -15,10 +15,10 @@ from validate import deduplicate
 # Global targets used as reference lines in the bulletin (D-09).
 TARGETS = {
     "nmr": 12,  # SDG 3.2: neonatal mortality <= 12 per 1,000 live births by 2030
-    "sbr": 12,  # ENAP: stillbirths <= 12 per 1,000 total births by 2030
+    "sbr": 12,  # Every Newborn Action Plan (global target): stillbirths <= 12 per 1,000 total births by 2030
 }
 
-# D-08: performance = HMIS reporting completeness only. 80% is a common HMIS target (assumption).
+# D-08: performance = reporting completeness only. 80% is a common target for reporting completeness (assumption).
 COMPLETENESS_BANDS = [(90, "Good"), (80, "Fair"), (0, "Needs attention")]
 
 DEATH_CAUSES = {

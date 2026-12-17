@@ -23,9 +23,9 @@
   <div class="card"><div class="k">Stillbirths / 1,000 births</div><div class="v bad">{{ headline.sbr|n1 }}</div>
     <div class="d">Target ≤{{ targets.sbr }} · {{ headline.sbr_change_pct|signed }} vs {{ previous.quarter }}</div></div>
   <div class="card"><div class="k">Facilities with ≥80% reporting</div><div class="v warn">{{ facility_count - perf_counts.get("Needs attention", 0) }} / {{ facility_count }}</div>
-    <div class="d">HMIS reporting completeness</div></div>
+    <div class="d">reporting completeness</div></div>
 </div>
-<p class="note">Neonatal mortality is about {{ (headline.nmr / targets.nmr)|round(0)|int }}× the SDG 3.2 target, and has not improved across 2024.</p>
+<p class="note">Neonatal mortality is about {{ (headline.nmr / targets.nmr)|round(0)|int }}× the UN Sustainable Development Goal (SDG) target, and has not improved across 2024.</p>
 
 <h2>2. Trend by quarter</h2>
 {{ trend_svg|safe }}
@@ -49,7 +49,7 @@
       <td class="num">{{ r.total_deliveries|n0 }}</td><td class="num">{{ r.nmr|n1 }}</td><td class="num">{{ r.sbr|n1 }}</td></tr>
   {% endfor %}
 </table>
-<p class="note">"Patient volume" is measured by deliveries, the only volume measure in this data.</p>
+<p class="note">"Patient volume" is measured by deliveries, the only volume measure in this data. This ranking is provisional: month labels in the export need confirming (decision D-01).</p>
 
 <div class="two">
 <div>
@@ -66,7 +66,7 @@
 <div>
 <h2>5. Facility reporting performance</h2>
 <table>
-  <tr><th>Band (HMIS completeness)</th><th class="num">Facilities</th></tr>
+  <tr><th>Band (reporting completeness)</th><th class="num">Facilities</th></tr>
   <tr><td><span class="pill pass">Good</span> ≥90%</td><td class="num">{{ perf_counts.get("Good", 0) }}</td></tr>
   <tr><td><span class="pill warning">Fair</span> 80–89%</td><td class="num">{{ perf_counts.get("Fair", 0) }}</td></tr>
   <tr><td><span class="pill error">Needs attention</span> &lt;80%</td><td class="num">{{ perf_counts.get("Needs attention", 0) }}</td></tr>
@@ -96,7 +96,7 @@
 <p class="note">Full list with actions: <a href="data_quality_report.html">data quality report</a>.
   <strong>Not in this data, but requested for the bulletin:</strong> antenatal care (ANC) visits, maternal complications, reporting timeliness, and previous years for comparison.</p>
 
-<footer>Definitions: neonatal deaths = deaths at 0–28 days per 1,000 live births (SDG 3.2 target ≤12). Stillbirths per 1,000 total births (ENAP target ≤12).
-Rankings use the latest complete quarter. Duplicate facility-months: first record kept and flagged. All method decisions are listed in docs/decisions.md.</footer>
+<footer>Definitions: neonatal deaths = deaths at 0–28 days per 1,000 live births (UN Sustainable Development Goal target ≤12). Stillbirths per 1,000 total births (global target ≤12).
+Rankings use the latest complete quarter. Duplicate facility-months: first record kept and flagged. All method decisions are listed in docs/6-decisions.md.</footer>
 </main></body>
 </html>

@@ -44,7 +44,7 @@ def check_duplicate_months(clinical: pd.DataFrame) -> Finding:
         f"{len(groups)} facility-months appear twice (months: {', '.join(months)}); "
         f"{conflicting} of them have different values in each copy.",
         "Kept the first row for each facility-month (D-01). Confirm with the DHIS2 administrator "
-        "whether the second copy is a mislabelled month.",
+        "whether the months are mislabelled: the labels match a 30-day date step in the export.",
         [f"{f} {m}" for f, m in groups.index[:5]],
     )
 

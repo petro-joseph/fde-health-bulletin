@@ -39,21 +39,21 @@
   .pill.error { background: #fbe9e8; color: var(--bad); } .pill.warning { background: #fff3dc; color: var(--warn); } .pill.pass { background: #e6f3ec; color: var(--good); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   footer { margin-top: 40px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
-  @media print { body { background: #fff; } main { padding: 0; } h2 { break-after: avoid; } table, .card { break-inside: avoid; } }
+  @media print { .screen-only { display: none; } body { background: #fff; } main { padding: 0; } h2 { break-after: avoid; } table, .card { break-inside: avoid; } }
   @media (max-width: 720px) { .cards, .two { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body><main>
 <header>
   <h1>Data quality report</h1>
-  <p class="sub">Run before every bulletin · 10 checks · 4 issues · generated 2026-12-10</p>
+  <p class="sub">Run before every bulletin · 10 checks · 4 issues · generated 2026-12-18</p>
 </header>
 <p>These checks run automatically before any number is published. Problems are <strong>flagged, not silently fixed</strong>, so each one can be resolved with the data owner.</p>
 <table>
   <tr><th>Check</th><th>Result</th><th class="num">Count</th><th>Detail</th><th>Action</th><th>Examples</th></tr>
   
   <tr><td>Duplicate facility-months</td><td><span class="pill error">error</span></td><td class="num">234</td>
-      <td>234 facility-months appear twice (months: 2024-01, 2024-03); 234 of them have different values in each copy.</td><td>Kept the first row for each facility-month (D-01). Confirm with the DHIS2 administrator whether the second copy is a mislabelled month.</td><td>BUG066 2024-01, BUG066 2024-03, BUG067 2024-01, BUG067 2024-03, BUG068 2024-01</td></tr>
+      <td>234 facility-months appear twice (months: 2024-01, 2024-03); 234 of them have different values in each copy.</td><td>Kept the first row for each facility-month (D-01). Confirm with the DHIS2 administrator whether the months are mislabelled: the labels match a 30-day date step in the export.</td><td>BUG066 2024-01, BUG066 2024-03, BUG067 2024-01, BUG067 2024-03, BUG068 2024-01</td></tr>
   
   <tr><td>Missing months</td><td><span class="pill error">error</span></td><td class="num">2</td>
       <td>No facility has data for: 2024-02, 2024-12.</td><td>Quarters with missing months are marked &#39;partial&#39; in the bulletin (D-05).</td><td>2024-02, 2024-12</td></tr>
@@ -83,6 +83,6 @@
       <td>All percentage fields valid.</td><td></td><td></td></tr>
   
 </table>
-<p class="note"><a href="bulletin.html">Back to the bulletin</a></p>
+<p class="note screen-only"><a href="bulletin.html">Back to the bulletin</a></p>
 </main></body>
 </html>

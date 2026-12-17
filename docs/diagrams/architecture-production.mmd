@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Sources["Data sources"]
+        S1["DHIS2<br/>(monthly aggregate)"]
+        S2["Later: OpenMRS,<br/>HealthTrack, CommCare"]
+    end
+    subgraph Pipeline["Sand HOS pipeline (scheduled)"]
+        P1["Extract<br/>DHIS2 Web API,<br/>read-only"]
+        P2["Validate<br/>data-quality rules"]
+        P3["Transform<br/>HealthOS Data Models"]
+        P4[("Analytics<br/>database")]
+    end
+    subgraph Outputs["Outputs"]
+        O1["Analytics Template Toolkit<br/>(Superset bulletin dashboard)"]
+        O2["Printable bulletin<br/>(HTML / PDF)"]
+        O3["Health Atlas<br/>(facility map,<br/>once GPS verified)"]
+        O4["Data-quality report<br/>to facility and district owners"]
+    end
+    S1 --> P1 --> P2 --> P3 --> P4
+    S2 -.-> P1
+    P2 --> O4
+    P4 --> O1
+    P4 --> O2
+    P4 --> O3

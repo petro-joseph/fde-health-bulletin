@@ -1,2 +1,9 @@
 pandas>=2.2
 jinja2>=3.1
+
+# Only for scripts/build_pdf.py (the submission PDF)
+markdown>=3.5
+pypdf>=4.0
+
+# Only for the tests
+pytest>=8.0

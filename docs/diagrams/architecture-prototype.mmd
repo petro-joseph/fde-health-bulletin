@@ -1,0 +1,7 @@
+flowchart LR
+    A["DHIS2 CSV exports<br/>(5 files)"] --> B["load.py<br/>fix types once"]
+    B --> C["validate.py<br/>10 data-quality checks"]
+    C --> R["Data-quality report<br/>(HTML)"]
+    C --> D["metrics.py<br/>quarterly metrics<br/>on de-duplicated data"]
+    D --> E["build.py<br/>HTML template"]
+    E --> F["Quarterly Bulletin<br/>(HTML, printable, offline)"]
