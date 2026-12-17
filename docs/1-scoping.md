@@ -36,7 +36,7 @@ My aim for week 1: understand which **decisions** are hard today, then trace eac
 |---|---|---|
 | **Timeliness** | Does data arrive in time for the decision? | DHIS2 data arrives with a 2-3 week delay |
 | **Completeness** | Are all facilities reporting? | 175 paper-only facilities; missing monthly reports |
-| **Accuracy / consistency** | Do the numbers agree? | In the sample data, January and March appear twice with different values, and February and December are missing |
+| **Accuracy / consistency** | Do the numbers agree? | In the sample data, the month labels look wrong: January and March appear twice with different values, and February and December never appear |
 | **Fragmentation** | Can records be linked across systems? | DHIS2, HealthTrack, OpenMRS, CommCare and Excel have no shared facility or patient ID |
 | **Definitions** | Is an indicator calculated the same way everywhere? | Different denominators for mortality rates |
 | **Manual process** | How much depends on people copying data? | A 40-hour Excel bulletin, often depending on one or two people |
@@ -50,7 +50,7 @@ Then I would ask, for each bucket: is this a **data** problem, a **process** pro
 All of these can be done at headquarters in week 1:
 - **Sit with the staff who compile the bulletin** while they build it. Time each step and count the manual copy-paste and fix-ups. This gives a real baseline for the "40 hours".
 - **Open the actual DHIS2 exports and the Excel workbook.** Look at the formulas, the hidden manual corrections and last quarter's bulletin.
-- **Profile a sample of the data myself** (row counts, duplicates, missing months, value ranges). On the sample data I found duplicate months, missing months, facility types that conflict with their names, GPS points that don't match provinces, and text values ("None") that tools read as missing.
+- **Profile a sample of the data myself** (row counts, repeated rows, months covered, value ranges). On the sample data I found month labels that look wrong (two months repeated, two never used), facility types that conflict with their names, GPS points that don't match provinces, and text values ("None") that tools read as missing.
 - **Look at DHIS2's own reporting-rate screens** to see which facilities report late or not at all, without needing to travel.
 
 If the opportunity comes up later: attend a programme review meeting to see which numbers are actually used in decisions, and watch a facility fill its monthly report.
@@ -86,7 +86,7 @@ By the end of week 6:
   - maternal and newborn indicators;
   - facility performance (reporting completeness, timeliness);
   - quarter-on-quarter trends.
-- It adds a **data-quality section**: which facilities did not report, duplicates, and values that fail checks.
+- It adds a **data-quality section**: which facilities did not report, repeated or mislabelled records, and values that fail checks.
 - Its numbers **match the last manually produced bulletin**, or every difference is explained.
 
 ### 2.3 Out of scope (for this sprint)
@@ -107,7 +107,7 @@ By the end of week 6:
 | The 40 hours/month figure is accurate | Time the compiler during week 1-2 |
 | The last 2 manual bulletins and their source files are available | Ask the compiler; needed to test our numbers against theirs |
 | We are allowed to host the tool (MoH server or approved cloud), within data-protection and data-sovereignty rules | MoH IT and Sand Ops |
-| The quality issues seen in the sample (e.g., duplicated months) come from the export, not from DHIS2 itself | Compare one export with DHIS2 directly, together with the DHIS2 administrator |
+| The quality issues seen in the sample (e.g., wrong month labels) come from the export, not from DHIS2 itself | Compare one export with DHIS2 directly, together with the DHIS2 administrator |
 | There is a named MoH owner for the bulletin after handover | Agree with the Director in the week 1 playback |
 
 ### 2.5 Success metric

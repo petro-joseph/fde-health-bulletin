@@ -66,7 +66,7 @@
 
 <h2>2. Trend by quarter</h2>
 <svg viewBox="0 0 640 240" role="img" aria-label="Quarterly trend" class="chart"><line x1="44" x2="530" y1="206.0" y2="206.0" class="grid"/><text x="38" y="210.0" class="tick" text-anchor="end">0</text><line x1="44" x2="530" y1="174.3" y2="174.3" class="grid"/><text x="38" y="178.3" class="tick" text-anchor="end">10</text><line x1="44" x2="530" y1="142.7" y2="142.7" class="grid"/><text x="38" y="146.7" class="tick" text-anchor="end">20</text><line x1="44" x2="530" y1="111.0" y2="111.0" class="grid"/><text x="38" y="115.0" class="tick" text-anchor="end">30</text><line x1="44" x2="530" y1="79.3" y2="79.3" class="grid"/><text x="38" y="83.3" class="tick" text-anchor="end">40</text><line x1="44" x2="530" y1="47.7" y2="47.7" class="grid"/><text x="38" y="51.7" class="tick" text-anchor="end">50</text><line x1="44" x2="530" y1="16.0" y2="16.0" class="grid"/><text x="38" y="20.0" class="tick" text-anchor="end">60</text><text x="44.0" y="230" class="tick" text-anchor="middle">Q1 (partial)</text><text x="206.0" y="230" class="tick" text-anchor="middle">Q2</text><text x="368.0" y="230" class="tick" text-anchor="middle">Q3</text><text x="530.0" y="230" class="tick" text-anchor="middle">Q4 (partial)</text><line x1="44" x2="530" y1="168.0" y2="168.0" class="target"/><text x="538" y="172.0" class="label target-label">Target 12</text><polyline points="44.0,45.6 206.0,46.8 368.0,45.1 530.0,48.0" class="line s1"/><circle cx="44.0" cy="45.6" r="4.5" class="s1 hollow" stroke="currentColor" stroke-width="2"/><circle cx="206.0" cy="46.8" r="4.5" class="s1" stroke="currentColor" stroke-width="2"/><circle cx="368.0" cy="45.1" r="4.5" class="s1" stroke="currentColor" stroke-width="2"/><circle cx="530.0" cy="48.0" r="4.5" class="s1 hollow" stroke="currentColor" stroke-width="2"/><text x="540.0" y="52.0" class="label s1">Neonatal deaths</text><polyline points="44.0,119.6 206.0,118.8 368.0,114.3 530.0,116.6" class="line s2"/><circle cx="44.0" cy="119.6" r="4.5" class="s2 hollow" stroke="currentColor" stroke-width="2"/><circle cx="206.0" cy="118.8" r="4.5" class="s2" stroke="currentColor" stroke-width="2"/><circle cx="368.0" cy="114.3" r="4.5" class="s2" stroke="currentColor" stroke-width="2"/><circle cx="530.0" cy="116.6" r="4.5" class="s2 hollow" stroke="currentColor" stroke-width="2"/><text x="540.0" y="120.6" class="label s2">Stillbirths</text></svg>
-<p class="note">Hollow points = partial quarter (missing a month).</p>
+<p class="note">Hollow points = partial quarter (only 2 labelled months).</p>
 <table>
   <tr><th>Quarter</th><th class="num">Months reported</th><th class="num">Deliveries</th><th class="num">Deliveries / month</th>
       <th class="num">Neonatal deaths / 1,000</th><th class="num">Stillbirths / 1,000</th><th class="num">Preterm %</th><th class="num">Low birth weight %</th></tr>
@@ -88,7 +88,7 @@
       <td class="num">49.9</td><td class="num">28.2</td><td class="num">14.0</td><td class="num">14.8</td></tr>
   
 </table>
-<p class="note">Q1 is missing February and Q4 is missing December, so their totals are lower. Compare rates and deliveries per month, not totals.</p>
+<p class="note">No rows are labelled February or December, so Q1 and Q4 show only 2 months and lower totals. The months are probably mislabelled rather than missing (decision D-01), so quarter boundaries are provisional. Compare rates and deliveries per month, not totals. Mortality rates stay at 50-51 per 1,000 either way.</p>
 
 <h2>3. Top 10 facilities by deliveries, 2024Q3</h2>
 <table>
@@ -265,9 +265,9 @@
 <table>
   <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
   
-  <tr><td>Duplicate facility-months</td><td><span class="pill error">error</span></td><td>234 facility-months appear twice (months: 2024-01, 2024-03); 234 of them have different values in each copy.</td></tr>
+  <tr><td>Repeated month labels</td><td><span class="pill error">error</span></td><td>234 facility-months appear twice (months: 2024-01, 2024-03); 234 of them have different values in each copy.</td></tr>
   
-  <tr><td>Missing months</td><td><span class="pill error">error</span></td><td>No facility has data for: 2024-02, 2024-12.</td></tr>
+  <tr><td>Months with no rows</td><td><span class="pill error">error</span></td><td>No rows are labelled: 2024-02, 2024-12.</td></tr>
   
   <tr><td>Deliveries = live births + stillbirths</td><td><span class="pill pass">pass</span></td><td>All rows pass.</td></tr>
   
@@ -290,6 +290,6 @@
   <strong>Not in this data, but requested for the bulletin:</strong> antenatal care (ANC) visits, maternal complications, reporting timeliness, and previous years for comparison.</p>
 
 <footer>Definitions: neonatal deaths = deaths at 0–28 days per 1,000 live births (UN Sustainable Development Goal target ≤12). Stillbirths per 1,000 total births (global target ≤12).
-Rankings use the latest complete quarter. Duplicate facility-months: first record kept and flagged. All method decisions are listed in docs/6-decisions.md.</footer>
+Rankings use the latest complete quarter. Month labels are used as given; where a label repeats, the first record is kept and the rest flagged (D-01). All method decisions are listed in docs/6-decisions.md.</footer>
 </main></body>
 </html>

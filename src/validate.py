@@ -34,11 +34,11 @@ def check_duplicate_months(clinical: pd.DataFrame) -> Finding:
     dupes = clinical[clinical.duplicated(keys, keep=False)]
     groups = dupes.groupby(keys).size()
     if groups.empty:
-        return Finding("Duplicate facility-months", PASS, 0, "Each facility reports once per month.", "")
+        return Finding("Repeated month labels", PASS, 0, "Each facility reports once per month.", "")
     months = sorted({str(m) for _, m in groups.index})
     conflicting = (dupes.drop(columns="source_row").groupby(keys).nunique() > 1).any(axis=1).sum()
     return Finding(
-        "Duplicate facility-months",
+        "Repeated month labels",
         ERROR,
         int(len(groups)),
         f"{len(groups)} facility-months appear twice (months: {', '.join(months)}); "
@@ -55,13 +55,13 @@ def check_missing_months(clinical: pd.DataFrame) -> Finding:
     present = set(clinical["reporting_month"].unique())
     missing = [str(m) for m in expected if m not in present]
     if not missing:
-        return Finding("Missing months", PASS, 0, f"All 12 months of {year} present.", "")
+        return Finding("Months with no rows", PASS, 0, f"All 12 months of {year} present.", "")
     return Finding(
-        "Missing months",
+        "Months with no rows",
         ERROR,
         len(missing),
-        f"No facility has data for: {', '.join(missing)}.",
-        "Quarters with missing months are marked 'partial' in the bulletin (D-05).",
+        f"No rows are labelled: {', '.join(missing)}.",
+        "Probably mislabelled rather than missing (D-01). Until confirmed, Q1 and Q4 are marked 'partial' (D-05).",
         missing,
     )
 

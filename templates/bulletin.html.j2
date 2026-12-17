@@ -29,7 +29,7 @@
 
 <h2>2. Trend by quarter</h2>
 {{ trend_svg|safe }}
-<p class="note">Hollow points = partial quarter (missing a month).</p>
+<p class="note">Hollow points = partial quarter (only 2 labelled months).</p>
 <table>
   <tr><th>Quarter</th><th class="num">Months reported</th><th class="num">Deliveries</th><th class="num">Deliveries / month</th>
       <th class="num">Neonatal deaths / 1,000</th><th class="num">Stillbirths / 1,000</th><th class="num">Preterm %</th><th class="num">Low birth weight %</th></tr>
@@ -39,7 +39,7 @@
       <td class="num">{{ r.nmr|n1 }}</td><td class="num">{{ r.sbr|n1 }}</td><td class="num">{{ r.preterm_pct|n1 }}</td><td class="num">{{ r.low_birth_weight_pct|n1 }}</td></tr>
   {% endfor %}
 </table>
-<p class="note">Q1 is missing February and Q4 is missing December, so their totals are lower. Compare rates and deliveries per month, not totals.</p>
+<p class="note">No rows are labelled February or December, so Q1 and Q4 show only 2 months and lower totals. The months are probably mislabelled rather than missing (decision D-01), so quarter boundaries are provisional. Compare rates and deliveries per month, not totals. Mortality rates stay at 50-51 per 1,000 either way.</p>
 
 <h2>3. Top 10 facilities by deliveries, {{ quarter }}</h2>
 <table>
@@ -97,6 +97,6 @@
   <strong>Not in this data, but requested for the bulletin:</strong> antenatal care (ANC) visits, maternal complications, reporting timeliness, and previous years for comparison.</p>
 
 <footer>Definitions: neonatal deaths = deaths at 0–28 days per 1,000 live births (UN Sustainable Development Goal target ≤12). Stillbirths per 1,000 total births (global target ≤12).
-Rankings use the latest complete quarter. Duplicate facility-months: first record kept and flagged. All method decisions are listed in docs/6-decisions.md.</footer>
+Rankings use the latest complete quarter. Month labels are used as given; where a label repeats, the first record is kept and the rest flagged (D-01). All method decisions are listed in docs/6-decisions.md.</footer>
 </main></body>
 </html>

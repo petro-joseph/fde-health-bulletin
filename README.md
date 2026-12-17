@@ -62,13 +62,13 @@ flowchart LR
 | File | Role |
 |---|---|
 | `src/load.py` | Reads the CSVs once, with correct types ("63%" → 63, "Never" → empty date, "None" kept as a real answer) |
-| `src/validate.py` | 10 data-quality checks; removes duplicate facility-months using a documented rule |
+| `src/validate.py` | 10 data-quality checks; keeps one row per facility and month label, using a documented rule (D-01) |
 | `src/metrics.py` | National quarterly summary, rates vs targets, top facilities, causes of death, performance, districts |
 | `src/build.py` | Renders the HTML outputs from `templates/` |
 
 ## Key findings in the sample data
 
-- **Duplicates and gaps:** January and March appear twice with different values; February and December never appear. The pattern suggests mislabelled months (a 30-day date step). Mortality rates hold either way, but the top 10 is provisional. See D-01 and `scripts/check_month_labels.py`.
+- **Month labels look wrong:** January and March appear twice with different values; February and December never appear. The pattern matches a 30-day date step, so all 12 months are probably there but mislabelled. The bulletin uses the labels as given until this is confirmed. Mortality rates hold either way, but the top 10 is provisional. See D-01 and `scripts/check_month_labels.py`.
 - **Mortality:** neonatal mortality is about **50 per 1,000** live births (target ≤12), and stillbirths about **28 per 1,000** (target ≤12). Both are flat across 2024.
 - **Reporting:** **77 of 117** facilities report below 80% completeness.
 - **Facility metadata:**

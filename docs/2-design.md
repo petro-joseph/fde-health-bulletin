@@ -70,7 +70,7 @@ How the prototype maps to production:
 
 | Custom piece | Why custom |
 |---|---|
-| **Data-quality checks** (`validate.py`) | The sample data showed problems specific to this export: duplicate months, "None" read as missing, tier and GPS conflicts. These rules should be contributed back as reusable Sand patterns (*gravel road → paved road*) |
+| **Data-quality checks** (`validate.py`) | The sample data showed problems specific to this export: unreliable month labels, "None" read as missing, tier and GPS conflicts. These rules should be contributed back as reusable Sand patterns (*gravel road → paved road*) |
 | **Bulletin metrics** (`metrics.py`) | For the prototype only: to prove the method in days, without access to the HealthOS Data Models. In production, replace with the standard models wherever they exist |
 | **Static HTML bulletin** (`build.py`) | Works offline, prints, and can be emailed. That suits leadership and districts with unreliable power and internet (D-12). Superset is the interactive version; the HTML is the printable one |
 
